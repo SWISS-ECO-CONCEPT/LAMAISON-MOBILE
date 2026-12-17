@@ -5,8 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@clerk/clerk-expo';
 import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from '../../src/config/theme';
-import { getAnnoncesByUser } from '../../src/services/annonceService';
+import { getAnnoncesByUser, deleteAnnonce } from '../../src/services/annonceService';
 import { mapAnnonceToListing } from '../../src/data/listings';
+import { useStableGetToken } from '../../src/lib/useStableGetToken';
+import { confirmAction, showError } from '../../src/lib/dialogs';
 import SearchBar from '../../src/components/SearchBar';
 
 // Avant : AGENT_LISTINGS mocké, avec un statut "brouillon" qui n'existe pas
@@ -19,11 +21,13 @@ export default function AgentListingsScreen() {
   const router = useRouter();
   const { t } = useTranslation();
   const { userId: clerkId } = useAuth();
+  const getToken = useStableGetToken();
   const [searchQuery, setSearchQuery] = useState('');
   const [listings, setListings] = useState<ReturnType<typeof mapAnnonceToListing>[]>([]);
   const [views, setViews] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const loadListings = useCallback(async () => {
     if (!clerkId) return;
@@ -43,6 +47,25 @@ export default function AgentListingsScreen() {
   useEffect(() => {
     loadListings();
   }, [loadListings]);
+
+  const handleDelete = (id: string) => {
+    confirmAction(t('agent.deleteConfirmTitle'), t('agent.deleteConfirmMessage'), async () => {
+      setDeletingId(id);
+      try {
+        const token = await getToken();
+        if (!token) {
+          showError(t('agent.deleteConfirmTitle'), t('common.sessionExpired'));
+          return;
+        }
+        await deleteAnnonce(id, token);
+        setListings((current) => current.filter((listing) => listing.id !== id));
+      } catch (err) {
+        showError(t('agent.deleteConfirmTitle'), err instanceof Error ? err.message : t('agent.deleteError'));
+      } finally {
+        setDeletingId(null);
+      }
+    });
+  };
 
   const query = searchQuery.trim().toLowerCase();
   const filteredListings = listings.filter(
@@ -100,6 +123,23 @@ export default function AgentListingsScreen() {
                     </View>
                   </View>
                 </View>
+                <View style={styles.listingActions}>
+                  <Pressable
+                    style={styles.listingActionButton}
+                    onPress={() => router.push({ pathname: '/modifier-annonce/[id]', params: { id: listing.id } })}>
+                    <MaterialIcons name="edit" size={18} color={colors.primaryDark} />
+                  </Pressable>
+                  <Pressable
+                    style={styles.listingActionButton}
+                    disabled={deletingId === listing.id}
+                    onPress={() => handleDelete(listing.id)}>
+                    {deletingId === listing.id ? (
+                      <ActivityIndicator size="small" color={colors.danger} />
+                    ) : (
+                      <MaterialIcons name="delete-outline" size={18} color={colors.danger} />
+                    )}
+                  </Pressable>
+                </View>
               </Pressable>
             ))
           )}
@@ -143,4 +183,13 @@ const styles = StyleSheet.create({
   listingStats: { marginTop: 8, flexDirection: 'row', gap: 14 },
   listingStat: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   listingStatText: { fontSize: 12, fontWeight: '700', color: colors.textMuted },
+  listingActions: { justifyContent: 'center', gap: 8 },
+  listingActionButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    backgroundColor: colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

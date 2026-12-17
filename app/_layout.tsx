@@ -108,6 +108,7 @@ function RootLayoutNav() {
         <Stack.Screen name="publier-annonce" options={{ presentation: 'modal', headerShown: false }} />
         <Stack.Screen name="demande-rdv/[id]" options={{ presentation: 'modal', headerShown: false }} />
         <Stack.Screen name="filtres" options={{ presentation: 'modal', headerShown: false }} />
+        <Stack.Screen name="modifier-annonce/[id]" options={{ presentation: 'modal', headerShown: false }} />
       </Stack>
     </ThemeProvider>
   );

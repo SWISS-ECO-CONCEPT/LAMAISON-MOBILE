@@ -155,3 +155,81 @@ export async function createAnnonce(
   }
   return json?.data;
 }
+
+// Tous les champs sont optionnels -- updateAnnonce (annonce.controller.ts)
+// ne touche que ceux fournis (`?? undefined` par champ côté backend).
+// `quartier` est volontairement absent : le controller ne le lit PAS dans
+// son objet de mise à jour (contrairement à createAnnonce), donc l'envoyer
+// ici n'aurait aucun effet -- ne pas laisser croire que ce champ est modifiable.
+export type UpdateAnnoncePayload = {
+  titre?: string;
+  description?: string;
+  prix?: number;
+  ville?: string;
+  type?: string;
+  projet?: 'achat' | 'location';
+  surface?: number;
+  chambres?: number;
+  douches?: number;
+  images?: string[];
+  negotiable?: boolean;
+};
+
+// PUT /annonces/:id exige requireAuth() et vérifie côté backend que
+// l'appelant est bien le propriétaire (clerkId du token == proprietaire de
+// l'annonce) -- pas besoin de le revérifier ici, juste de propager l'erreur
+// 403 si jamais ça arrive.
+export async function updateAnnonce(
+  id: string | number,
+  payload: UpdateAnnoncePayload,
+  token: string
+): Promise<AnnonceApi> {
+  const response = await fetch(`${API_BASE}/annonces/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    let errorMsg = `Erreur lors de la mise à jour de l'annonce (${response.status})`;
+    try {
+      const errJson = await response.json();
+      errorMsg = errJson?.error?.message ?? errJson?.message ?? errorMsg;
+    } catch {
+      /* fallback */
+    }
+    throw new Error(errorMsg);
+  }
+
+  const json = await response.json();
+  if (json?.success !== true) {
+    throw new Error(json?.error?.message ?? json?.message ?? 'Réponse invalide du serveur');
+  }
+  return json?.data;
+}
+
+// DELETE /annonces/:id supprime aussi en cascade les favoris et RDV liés
+// côté backend (voir deleteAnnonce dans annonce.controller.ts) -- rien de
+// plus à faire ici.
+export async function deleteAnnonce(id: string | number, token: string): Promise<void> {
+  const response = await fetch(`${API_BASE}/annonces/${id}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!response.ok) {
+    let errorMsg = `Erreur lors de la suppression de l'annonce (${response.status})`;
+    try {
+      const errJson = await response.json();
+      errorMsg = errJson?.error?.message ?? errJson?.message ?? errorMsg;
+    } catch {
+      /* fallback */
+    }
+    throw new Error(errorMsg);
+  }
+
+  const json = await response.json();
+  if (json?.success !== true) {
+    throw new Error(json?.error?.message ?? json?.message ?? 'Réponse invalide du serveur');
+  }
+}

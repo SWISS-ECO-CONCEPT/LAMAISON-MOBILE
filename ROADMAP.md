@@ -1,6 +1,6 @@
 # Feuille de route — LAMAISON Mobile
 
-> Dernière mise à jour : 1er novembre 2026. À relire avant de reprendre le travail — cocher au fur et à mesure, pas en bloc à la fin.
+> Dernière mise à jour : 17 décembre 2026. À relire avant de reprendre le travail — cocher au fur et à mesure, pas en bloc à la fin.
 
 ## Déjà fait (vérifié dans le code, pas supposé)
 
@@ -16,11 +16,12 @@
 
 ## Reste à faire
 
-### 1. CRUD annonces (agent)
-- [ ] `annonceService.ts` : `updateAnnonce(id, payload, token)` → `PUT /annonces/:id`
-- [ ] `annonceService.ts` : `deleteAnnonce(id, token)` → `DELETE /annonces/:id`
-- [ ] Écran d'édition (réutiliser la structure de `publier-annonce.tsx`, préremplie)
-- [ ] Bouton supprimer + confirmation sur `(agent)/annonces.tsx` et/ou le détail
+### 1. CRUD annonces (agent) — ✅ fait le 17/12
+- [x] `annonceService.ts` : `updateAnnonce(id, payload, token)` → `PUT /annonces/:id`
+- [x] `annonceService.ts` : `deleteAnnonce(id, token)` → `DELETE /annonces/:id`
+- [x] Écran d'édition (`app/modifier-annonce/[id].tsx`, préremplie depuis `GET /annonces/:id`)
+- [x] Bouton modifier + supprimer (avec confirmation) sur `(agent)/annonces.tsx`
+- Note : pas de champ `quartier` dans l'édition — `updateAnnonce` côté backend ne lit pas ce champ dans son objet de mise à jour (contrairement à la création), l'envoyer n'aurait aucun effet.
 
 ### 2. Édition de profil
 - [ ] Vérifier si une route de mise à jour de profil existe déjà côté backend (sinon l'ajouter)

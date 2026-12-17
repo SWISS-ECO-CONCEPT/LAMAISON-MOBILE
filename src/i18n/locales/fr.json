@@ -255,6 +255,18 @@
       "descriptionRequired": "Merci de décrire le bien.",
       "photoRequired": "Ajoutez au moins une photo.",
       "publishError": "Erreur lors de la publication."
+    },
+    "edit": "Modifier",
+    "deleteConfirmTitle": "Supprimer l'annonce",
+    "deleteConfirmMessage": "Cette action est définitive. Les favoris et demandes de rendez-vous liés seront aussi supprimés.",
+    "deleteError": "Erreur lors de la suppression.",
+    "editForm": {
+      "title": "Modifier l'annonce",
+      "loadError": "Impossible de charger l'annonce.",
+      "save": "Enregistrer",
+      "successTitle": "Annonce mise à jour",
+      "successText": "Vos modifications sont en ligne.",
+      "updateError": "Erreur lors de la mise à jour."
     }
   },
   "auth": {

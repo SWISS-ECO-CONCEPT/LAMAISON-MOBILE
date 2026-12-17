@@ -255,6 +255,18 @@
       "descriptionRequired": "Please describe the property.",
       "photoRequired": "Add at least one photo.",
       "publishError": "Could not publish the listing."
+    },
+    "edit": "Edit",
+    "deleteConfirmTitle": "Delete listing",
+    "deleteConfirmMessage": "This cannot be undone. Linked favorites and visit requests will also be deleted.",
+    "deleteError": "Could not delete the listing.",
+    "editForm": {
+      "title": "Edit listing",
+      "loadError": "Could not load the listing.",
+      "save": "Save",
+      "successTitle": "Listing updated",
+      "successText": "Your changes are now live.",
+      "updateError": "Could not update the listing."
     }
   },
   "auth": {
