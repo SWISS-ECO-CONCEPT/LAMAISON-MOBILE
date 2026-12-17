@@ -21,7 +21,17 @@
     "agentBadge": "LAMAISON agent",
     "logout": "Sign out",
     "security": "Security and privacy",
-    "help": "Help and contact"
+    "help": "Help and contact",
+    "editForm": {
+      "title": "Edit profile",
+      "firstname": "First name",
+      "firstnamePlaceholder": "Your first name",
+      "phone": "Phone",
+      "phonePlaceholder": "6 99 41 08 27",
+      "save": "Save",
+      "firstnameRequired": "First name cannot be empty.",
+      "updateError": "Could not update the profile."
+    }
   },
   "role": {
     "sectionTitle": "MY ROLE",

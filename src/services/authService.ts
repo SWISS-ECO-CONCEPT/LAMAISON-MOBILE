@@ -66,6 +66,38 @@ export async function signUpUser(
   return json?.data ?? json;
 }
 
+// Modifie prénom et/ou téléphone -- les deux SEULS champs du modèle User
+// que l'utilisateur saisit lui-même. Même garde d'identité que pour le rôle :
+// le backend vérifie que clerkId correspond au token fourni.
+export async function updateUserProfile(
+  clerkId: string,
+  data: { firstname?: string; phone?: string },
+  token: string
+) {
+  const response = await fetch(`${API_BASE}/auth/update-profile`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ clerkId, ...data }),
+  });
+
+  if (!response.ok) {
+    let errorMsg = `Erreur lors de la mise à jour du profil (${response.status})`;
+    try {
+      const errJson = await response.json();
+      errorMsg = errJson?.error?.message ?? errJson?.message ?? errorMsg;
+    } catch {
+      /* fallback */
+    }
+    throw new Error(errorMsg);
+  }
+
+  const json = await response.json();
+  if (json?.success !== true) {
+    throw new Error(json?.error?.message ?? json?.message ?? 'Réponse invalide du serveur');
+  }
+  return json?.data ?? json;
+}
+
 // Demande de changement de role (ex: PROSPECT -> AGENT). Le backend
 // verifie que le `clerkId` envoye correspond bien au token fourni — sans
 // ca, n'importe qui aurait pu se donner le role AGENT juste en connaissant

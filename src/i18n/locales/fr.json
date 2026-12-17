@@ -21,7 +21,17 @@
     "agentBadge": "Agent LAMAISON",
     "logout": "Se déconnecter",
     "security": "Sécurité et confidentialité",
-    "help": "Aide et contact"
+    "help": "Aide et contact",
+    "editForm": {
+      "title": "Modifier le profil",
+      "firstname": "Prénom",
+      "firstnamePlaceholder": "Votre prénom",
+      "phone": "Téléphone",
+      "phonePlaceholder": "6 99 41 08 27",
+      "save": "Enregistrer",
+      "firstnameRequired": "Le prénom ne peut pas être vide.",
+      "updateError": "Erreur lors de la mise à jour du profil."
+    }
   },
   "role": {
     "sectionTitle": "MON RÔLE",

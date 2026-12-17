@@ -80,7 +80,7 @@ export default function ProfilScreen() {
                                 <Text style={styles.contact}>{clerkUser.primaryEmailAddress.emailAddress}</Text>
                             ) : null}
                         </View>
-                        <Pressable style={styles.editButton}>
+                        <Pressable style={styles.editButton} onPress={() => router.push('/modifier-profil')}>
                             <MaterialIcons name="edit" size={20} color={colors.white} />
                         </Pressable>
                     </View>

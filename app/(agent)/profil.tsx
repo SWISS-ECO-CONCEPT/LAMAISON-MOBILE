@@ -3,6 +3,7 @@ import { View, Text, Pressable, StyleSheet, SafeAreaView, ScrollView, ActivityIn
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@clerk/clerk-expo';
+import { MaterialIcons } from '@expo/vector-icons';
 import { colors } from '../../src/config/theme';
 import { useAuthContext } from '../../src/context/AuthContext';
 import RoleSwitcher from '../../src/components/RoleSwitcher';
@@ -39,6 +40,9 @@ export default function AgentProfilScreen() {
               </View>
               <Text style={styles.contact}>{t('profile.agentBadge')}</Text>
             </View>
+            <Pressable style={styles.editButton} onPress={() => router.push('/modifier-profil')}>
+              <MaterialIcons name="edit" size={20} color={colors.white} />
+            </Pressable>
           </View>
         </View>
 
@@ -74,6 +78,14 @@ const styles = StyleSheet.create({
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   name: { fontSize: 19, fontWeight: '800', color: colors.white },
   contact: { marginTop: 3, fontSize: 13, color: 'rgba(255,255,255,.85)' },
+  editButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    backgroundColor: 'rgba(255,255,255,.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   body: { paddingHorizontal: 20, paddingTop: 16, gap: 14 },
   card: {
     backgroundColor: colors.white,

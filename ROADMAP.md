@@ -23,10 +23,10 @@
 - [x] Bouton modifier + supprimer (avec confirmation) sur `(agent)/annonces.tsx`
 - Note : pas de champ `quartier` dans l'édition — `updateAnnonce` côté backend ne lit pas ce champ dans son objet de mise à jour (contrairement à la création), l'envoyer n'aurait aucun effet.
 
-### 2. Édition de profil
-- [ ] Vérifier si une route de mise à jour de profil existe déjà côté backend (sinon l'ajouter)
-- [ ] Petit écran/modal : prénom, téléphone (seuls champs modifiables du modèle `User`)
-- [ ] Brancher le crayon mort de `(tabs)/profil.tsx`
+### 2. Édition de profil — ✅ fait le 17/12
+- [x] Route backend ajoutée : `PUT /auth/update-profile` n'existait pas (seul `/auth/update-role` existait). Poussée sur la branche `feat/update-profile-endpoint` du repo backend (pas mergée dans `master` — à faire).
+- [x] Écran `app/modifier-profil.tsx` : prénom, téléphone (seuls champs modifiables du modèle `User`)
+- [x] Crayon branché sur `(tabs)/profil.tsx` **et** `(agent)/profil.tsx` (même écran, même backend — ajouté aux deux par cohérence, l'agent n'avait même pas de crayon avant)
 
 ### 3. Déploiement du backend (bloquant pour tout le reste)
 - [ ] Fusionner/finaliser `feat/lamaison-docker-deploy` dans `master`
